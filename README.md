@@ -2,15 +2,15 @@
 
 Ronak Patel (Avon Labs) · Apache-2.0
 
-The tree has 385 vertices and 57 leaves. Its largest even-distance count is 209 and the mean distance between distinct peripheral vertices is 62/17. The proposed lower bound on the leaf number is 1768/31, exceeding 57 by 1/31.
+The tree has 399 vertices and 58 leaves. Its largest even-distance count is 216 and the mean distance between distinct peripheral vertices is 62/17. The proposed lower bound on the leaf number is 3655/62, exceeding 58 by 59/62.
 
 The manuscript gives the complete construction and proof. The independent Python verifier builds the tree edge by edge and performs breadth-first search from every vertex. Python 3 and its standard library suffice.
 
 ## Formal statement
 
-The main theorem is `Peripheral.not_conjecture171`. It uses Mathlib's `SimpleGraph.dist` and `SimpleGraph.IsTree`. A leaf has exactly one neighbor. The periphery consists of endpoints of diametral pairs. The formal inequality sums distances over ordered pairs in the periphery. Each diagonal term vanishes. Multiplication by the positive number of distinct ordered pairs and their positive mean clears the denominator on every connected graph of order at least two.
+The catalogue theorem is `Peripheral.not_conjecture171`. It uses Mathlib's `SimpleGraph.dist` and `SimpleGraph.IsTree`. A leaf has exactly one neighbor. The periphery consists of endpoints of diametral pairs. The formal inequality sums distances over ordered pairs in the periphery. Each diagonal term vanishes. Multiplication by the positive number of distinct ordered pairs and their positive mean clears the denominator on every connected graph of order at least two.
 
-The universal formulation requires a spanning tree attaining the bound for each vertex. Finiteness makes this equivalent to comparing the maximum leaf count with the maximum even-distance count. The proof refutes it at a single vertex of the counterexample. Distance zero is even. Minimality of the counterexample's order is open here.
+The universal formulation requires a spanning tree attaining the bound for each vertex. Finiteness makes this equivalent to comparing the maximum leaf count with the maximum even-distance count. The proof refutes it at a single vertex of the counterexample. Distance zero is even. The second theorem, `Peripheral.not_conjecture171_positive`, also refutes the alternative reading that excludes distance zero. Its maximum count is 215 and its required leaf number is 1819/31, exceeding 58 by 21/31. Minimality of the counterexample's order is open here.
 
 ## Reproduction
 
@@ -27,7 +27,7 @@ python3 verify.py
 
 On November 27, 2026 the clean project build succeeded on Lean 4.35.0-rc2. Both modules passed leanchecker. The sandboxed Comparator accepted the solution with NanoDa and the default Lean kernel. The public metadata passed the formalization.yaml schema. The axiom report lists only `propext`, `Classical.choice` and `Quot.sound`.
 
-The build prints the transitive axiom dependencies for the theorem. The two modules are separate compilation units with matching names for the compared declarations. Both contain the full proof, allowing either to be read and rebuilt on its own. The registry layout is described in the [Palomar submission guide](https://palomar-registry.org/how-to-submit).
+The build prints the transitive axiom dependencies for both theorems. The two modules are separate compilation units with matching names for the compared declarations. Both contain the full proof, allowing either to be read and rebuilt on its own. The registry layout is described in the [Palomar submission guide](https://palomar-registry.org/how-to-submit).
 
 ## Provenance
 

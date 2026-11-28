@@ -1,8 +1,15 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Peripheral.not_conjecture171"],
+  "theorem_names": [
+    "Peripheral.not_conjecture171",
+    "Peripheral.not_conjecture171_positive"
+  ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

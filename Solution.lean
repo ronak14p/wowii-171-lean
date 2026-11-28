@@ -29,8 +29,17 @@ def Conjecture171 : Prop := by
         (boundary G).card * ((boundary G).card - 1)) ≤
     leaves T * (∑ a ∈ boundary G, ∑ b ∈ boundary G, G.dist a b)
 
+/-- Alternate convention counting strictly positive even distances. -/
+def Conjecture171Positive : Prop := by
+  classical
+  exact ∀ (V : Type) [Fintype V] [Nontrivial V] (G : SimpleGraph V),
+  G.Connected → ∀ x : V, ∃ T : SimpleGraph V, T ≤ G ∧ T.IsTree ∧
+    (((univ.filter fun y => 0 < G.dist x y ∧ G.dist x y % 2 = 0).card - 1) *
+        (boundary G).card * ((boundary G).card - 1)) ≤
+    leaves T * (∑ a ∈ boundary G, ∑ b ∈ boundary G, G.dist a b)
+
 inductive Arm
-  | long | brush | short (i : Fin 23)
+  | long | brush | short (i : Fin 24)
   deriving DecidableEq, Fintype
 
 inductive Vtx
@@ -207,10 +216,10 @@ private theorem internal_check : ∀ x : Vtx, isEnd x = false →
     (tree.Adj x (neighbors x).1 ∧ tree.Adj x (neighbors x).2 ∧
       (neighbors x).1 ≠ (neighbors x).2) := by decide +kernel
 
-private theorem leaf_bound : leaves tree ≤ 57 := by
+private theorem leaf_bound : leaves tree ≤ 58 := by
   classical
   let ends := univ.filter (fun x : Vtx => isEnd x = true)
-  have hcard : ends.card = 57 := by decide +kernel
+  have hcard : ends.card = 58 := by decide +kernel
   rw [← hcard]
   apply Finset.card_le_card
   intro x hx
@@ -227,9 +236,9 @@ set_option maxRecDepth 12000
 private theorem outer_card : outer.card = 34 := by decide +kernel
 private theorem sum_metric : (∑ a ∈ outer, ∑ b ∈ outer, metric a b) = 4092 := by decide +kernel
 private theorem parity_card :
-    (univ.filter fun y => metric (spoke .long 0) y % 2 = 0).card = 209 := by decide +kernel
+    (univ.filter fun y => metric (spoke .long 0) y % 2 = 0).card = 216 := by decide +kernel
 
-/-- The proposed bound fails on the tree with 23 short arms and 34 peripheral leaves. -/
+/-- The proposed bound fails on the tree with 24 short arms and 34 peripheral leaves. -/
 theorem not_conjecture171 : ¬ Conjecture171 := by
   classical
   intro h
@@ -240,5 +249,21 @@ theorem not_conjecture171 : ¬ Conjecture171 := by
   have := leaf_bound
   omega
 
+private theorem positive_card :
+    (univ.filter fun y => 0 < metric (spoke .long 0) y ∧ metric (spoke .long 0) y % 2 = 0).card =
+      215 := by decide +kernel
+
+/-- The same tree refutes the strictly positive even-distance convention. -/
+theorem not_conjecture171_positive : ¬ Conjecture171Positive := by
+  classical
+  intro h
+  obtain ⟨T, hsub, ht, hle⟩ := h Vtx tree connected (spoke .long 0)
+  have heq : T = tree := le_antisymm hsub ((isTree_iff_minimal_connected.mp isTree).2 ht.connected hsub)
+  subst T
+  simp only [dist_eq, boundary_eq, outer_card, sum_metric, positive_card] at hle
+  have := leaf_bound
+  omega
+
 #print axioms not_conjecture171
+#print axioms not_conjecture171_positive
 end Peripheral

@@ -6,7 +6,7 @@ from collections import deque
 from fractions import Fraction
 
 
-def witness(radius=15, short_arms=23, cluster=33):
+def witness(radius=15, short_arms=24, cluster=33):
     graph = [[]]
 
     def append_leaf(parent):
@@ -55,12 +55,14 @@ def verify():
     mean = Fraction(sum(rows[v][w] for v, w in pairs), len(pairs))
     even = max(sum(d % 2 == 0 for d in row) for row in rows)
     leaves = sum(len(neighbors) == 1 for neighbors in graph)
-    assert (order, diameter, len(boundary), even, leaves) == (385, 30, 34, 209, 57)
+    assert (order, diameter, len(boundary), even, leaves) == (399, 30, 34, 216, 58)
     assert mean == Fraction(62,17)
-    assert leaves * mean < even - 1
+    positive = max(sum(d > 0 and d % 2 == 0 for d in row) for row in rows)
+    assert positive == 215 and (positive-1)/mean == Fraction(1819,31)
+    assert (even-1)/mean == Fraction(3655,62) and leaves * mean < positive - 1
     print(f'{order} vertices, diameter {diameter}, {len(boundary)} peripheral vertices, '
           f'{leaves} leaves, {even} even-distance vertices, mean {mean}, '
-          f'required leaf count at least {(even-1)/mean}.')
+          f'required leaf counts {(even-1)/mean} (including zero), {(positive-1)/mean} (positive only).')
 
 
 if __name__ == '__main__':

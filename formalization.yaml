@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "A tree counterexample to Graffiti.pc Conjecture 171"
-  description: "A tree with 57 leaves violates the proposed lower bound by 1/31."
+  description: "A 399-vertex tree with 58 leaves violates both the catalogue bound and the strictly positive even-distance convention."
   authors: ["Ronak Patel (Avon Labs)"]
   responsible_maintainers: ["Ronak Patel (Avon Labs)"]
   license: Apache-2.0
@@ -42,7 +42,7 @@ automation:
   spend_usd: "not tracked"
   notes: "An AI assistant helped design the tree, write the manuscript and implement both verifications."
 fidelity:
-  divergences: "Equivalent cross-multiplied formulation, using distinct ordered peripheral pairs and counting distance zero as even. The witness has positive mean peripheral distance."
+  divergences: "Equivalent cross-multiplied formulation, using distinct ordered peripheral pairs for both even-distance conventions. The witness has positive mean peripheral distance."
 review:
   status: "self-assessed"
   reviewers: []
@@ -55,4 +55,9 @@ alignment:
       module: Solution
       status: proved
       note: "Disproof of the source conjecture."
+    - source: "Strictly positive even-distance convention in the computational study"
+      lean: Peripheral.not_conjecture171_positive
+      module: Solution
+      status: proved
+      note: "The same explicit tree refutes the alternative reading."
 acknowledgements: "Lean and Mathlib contributors."
