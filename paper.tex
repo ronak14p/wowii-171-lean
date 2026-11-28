@@ -1,0 +1,39 @@
+% Copyright 2026 Ronak Patel (Avon Labs). SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,url}
+\usepackage[margin=1in]{geometry}
+\title{A tree counterexample to Graffiti.pc Conjecture 171}
+\author{Ronak Patel (Avon Labs)}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a tree of order 385 for which the lower bound on the spanning-tree leaf number proposed in Written on the Wall II, Conjecture 171, exceeds the actual leaf number by $1/31$. The construction separates the distances that determine the graph's periphery from the vertices that contribute to its distance-parity counts.
+\end{abstract}
+\paragraph{The conjecture.}
+Let $L_s(G)$ be the largest number of degree-one vertices of any spanning tree of a finite connected simple graph $G$. Write $e(v)$ for the number of vertices at even distance from $v$, including $v$, and $B$ for the vertices whose eccentricity equals the diameter. Let $d_B$ be the mean distance over distinct pairs in $B$. DeLaVi\~na's Conjecture 171~\cite{wowii}, announced in 2005, asserts
+\[
+ L_s(G)\,d_B\ \ge\ \max_v e(v)-1 .
+\]
+The ordered and unordered distinct-pair conventions give the same mean. A computational study~\cite{survey} tested this inequality on finite graph collections, including all trees through order 20, and left the general case open.
+\paragraph{Construction.}
+From a root $o$ grow 25 otherwise disjoint arms, each a path of length 14. At the last vertex of the first arm attach one new leaf $p$. At the last vertex of the second arm attach 33 new leaves $q_1,\ldots,q_{33}$. Leave the remaining 23 arms unchanged. Each new vertex is attached by one edge to a previously constructed tree, so the result $T$ is a tree. It has $1+25\cdot14+34=385$ vertices. Its only spanning tree is itself, and its leaves are the 34 new vertices and the 23 unchanged arm ends. Thus $L_s(T)=57$.
+\paragraph{Distances.}
+The distance to $o$ is at most 15. Only the 34 new leaves have depth 15. Each $q_i$ is at distance 30 from $p$ via $o$, so these 34 vertices are peripheral. Every other vertex has depth at most 14 and thus has distance at most 29 from every vertex. The $q_i$ have pairwise distance two. There are 33 unordered pairs of the first kind and $\binom{33}{2}$ of the second, giving
+\[
+ d_B=\frac{33\cdot30+\binom{33}{2}\cdot 2}{\binom{34}{2}}=\frac{62}{17}.
+\]
+The two bipartition classes are the vertices at even and odd depth. There are $1+25\cdot7=176$ of even depth and $25\cdot7+34=209$ of odd depth. The vertices at even distance from any vertex form its entire bipartition class. Hence the proposed lower bound for $L_s(T)$ is
+\[
+ \frac{209-1}{62/17}=\frac{1768}{31}=57+\frac1{31}>57 .
+\]
+This disproves the conjecture.
+\paragraph{Verification.}
+The accompanying Lean source states the conjecture for finite nontrivial connected simple graphs and proves its negation. It uses the vertex adjacent to the root on the first arm to witness the even-distance count. An independent Python program constructs the edge list and performs breadth-first search from every vertex to recompute the quantities above.
+\paragraph{AI assistance.}
+An AI assistant helped construct the example, write the proof and verification software, and prepare the manuscript.
+\begin{thebibliography}{2}
+\bibitem{wowii} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, entry 171, update of November 5, 2026. \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}.
+\bibitem{survey} Takumayellow, \emph{Lower bounds for the spanning-tree leaf number}, project p0010, table 1 and accompanying computational study. \url{https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0010_wowii_ls_lower_bounds}.
+\end{thebibliography}
+\end{document}

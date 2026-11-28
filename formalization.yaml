@@ -1,0 +1,58 @@
+version: "v0.4"
+project:
+  name: "A tree counterexample to Graffiti.pc Conjecture 171"
+  description: "A tree with 57 leaves violates the proposed lower bound by 1/31."
+  authors: ["Ronak Patel (Avon Labs)"]
+  responsible_maintainers: ["Ronak Patel (Avon Labs)"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C05", "05C12"]
+sources:
+  - title: "A tree counterexample to Graffiti.pc Conjecture 171"
+    type: original-proof
+    relationship: other
+    location: "Accompanying manuscript, paper.pdf"
+  - title: "Written on the Wall II, Conjecture 171"
+    authors: ["Ermelinda DeLaViña"]
+    type: "conjecture list"
+    relationship: background
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf"
+  - title: "Computational study of lower bounds for the spanning-tree leaf number"
+    type: "research note"
+    relationship: background
+    location: "https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0010_wowii_ls_lower_bounds"
+related_formalizations: []
+status:
+  scope: "Refutes the proposed inequality on a finite connected simple tree."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2"]
+      framework: "Codex"
+      tool_setup: "AI-assisted construction, Lean tactics, independent all-pairs breadth-first search."
+      cost:
+        wall_time: "Less than one day"
+        spend_usd: "not tracked"
+        hardware: "Local workstation"
+      prompting_notes: "Find and formally verify a counterexample to an open problem."
+  spend_usd: "not tracked"
+  notes: "An AI assistant helped design the tree, write the manuscript and implement both verifications."
+fidelity:
+  divergences: "Equivalent cross-multiplied formulation, using distinct ordered peripheral pairs and counting distance zero as even. The witness has positive mean peripheral distance."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Machine-checked proof and a separate graph traversal. Human peer review is pending."
+alignment:
+  namespace: Peripheral
+  statements:
+    - source: "Written on the Wall II, entry 171"
+      lean: Peripheral.not_conjecture171
+      module: Solution
+      status: proved
+      note: "Disproof of the source conjecture."
+acknowledgements: "Lean and Mathlib contributors."
